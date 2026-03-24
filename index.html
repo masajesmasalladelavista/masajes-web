@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masajes Más Allá de la Vista</title>
+
+<style>
+:root {
+  --color1:#5fa8b8;
+  --color2:#3e7f8f;
+  --fondo:linear-gradient(to bottom,#eef6f8,#d9eef2);
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:var(--fondo);
+}
+
+header{
+  text-align:center;
+  padding:40px;
+}
+
+header img{
+  width:150px;
+}
+
+header h1{
+  color:var(--color2);
+}
+
+nav{
+  background:var(--color1);
+  padding:15px;
+  text-align:center;
+}
+
+nav a{
+  color:white;
+  margin:10px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.container{
+  max-width:900px;
+  margin:20px auto;
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.img{
+  width:100%;
+  border-radius:15px;
+  margin-top:15px;
+}
+
+button{
+  padding:15px;
+  width:100%;
+  border:none;
+  background:var(--color1);
+  color:white;
+  border-radius:10px;
+  margin:10px 0;
+  cursor:pointer;
+}
+
+button:hover{
+  background:var(--color2);
+}
+
+input,textarea{
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+}
+
+.testimonio{
+  background:#f5f5f5;
+  padding:15px;
+  border-radius:10px;
+  margin:10px 0;
+}
+
+.whatsapp-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:white;
+  padding:15px;
+  border-radius:50%;
+  font-size:20px;
+  cursor:pointer;
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  background:var(--color1);
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="logo.png">
+<h1>Masajes Más Allá de la Vista</h1>
+<p>Manuel A. Moguel Martin</p>
+</header>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#servicios">Servicios</a>
+<a href="#reservas">Reservas</a>
+<a href="#testimonios">Opiniones</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+<div class="container" id="inicio">
+<h2>Sensibilidad única</h2>
+
+<img src="imagen1.jpg" class="img">
+
+<p>
+Una persona invidente desarrolla una sensibilidad táctil extraordinaria.
+Manuel convierte esta habilidad en una experiencia profunda de masaje.
+</p>
+
+<button onclick="leerSeccion('inicio')">🔊 Escuchar</button>
+</div>
+
+<div class="container" id="servicios">
+<h2>Servicios</h2>
+
+<img src="imagen2.jpg" class="img">
+
+<ul style="list-style:none; padding:0;">
+<li>🌿 Sueco</li>
+<li>🌿 Relajante</li>
+<li>🔥 Piedras calientes</li>
+<li>💪 Profundo (fitness)</li>
+<li>✨ Holístico</li>
+<li>🪵 Maderoterapia</li>
+<li>💧 Linfático</li>
+</ul>
+
+<button onclick="leerSeccion('servicios')">🔊 Escuchar</button>
+</div>
+
+<div class="container" id="reservas">
+<h2>Reserva</h2>
+<form onsubmit="reservar(event)">
+<input type="text" id="nombre" placeholder="Tu nombre" required>
+<textarea id="mensaje" placeholder="Describe tu necesidad" required></textarea>
+<button>Reservar por WhatsApp</button>
+</form>
+</div>
+
+<div class="container" id="testimonios">
+<h2>Opiniones</h2>
+<div class="testimonio">⭐ Excelente servicio, muy relajante.</div>
+<div class="testimonio">⭐ Gran sensibilidad y profesionalismo.</div>
+<div class="testimonio">⭐ Una experiencia única.</div>
+</div>
+
+<div class="container" id="contacto">
+<h2>Contacto</h2>
+<p>📞 998 102 9993</p>
+<p>📧 masajesmasalladelavista@hotmail.com</p>
+
+<button onclick="abrirWhatsApp()">WhatsApp</button>
+
+<button onclick="window.open('https://www.facebook.com/profile.php?id=61579433860775')">
+Facebook
+</button>
+
+<button onclick="leerTodo()">🔊 Escuchar todo</button>
+
+</div>
+
+<footer>
+<p>© 2026 Masajes Más Allá de la Vista</p>
+</footer>
+
+<div class="whatsapp-float" onclick="abrirWhatsApp()">💬</div>
+
+<script>
+function hablar(texto){
+  let msg=new SpeechSynthesisUtterance(texto);
+  msg.lang='es-ES';
+  speechSynthesis.cancel();
+  speechSynthesis.speak(msg);
+}
+
+function leerTodo(){
+  hablar(document.body.innerText);
+}
+
+function leerSeccion(id){
+  hablar(document.getElementById(id).innerText);
+}
+
+function abrirWhatsApp(){
+  window.open("https://wa.me/529981029993");
+}
+
+function reservar(e){
+  e.preventDefault();
+  let n=document.getElementById("nombre").value;
+  let m=document.getElementById("mensaje").value;
+  let url=`https://wa.me/529981029993?text=${encodeURIComponent("Hola soy "+n+". "+m)}`;
+  window.open(url);
+}
+</script>
+
+</body>
+</html>
